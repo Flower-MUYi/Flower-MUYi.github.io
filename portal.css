@@ -128,4 +128,3 @@ body :is(a, button, input):focus-visible {
     body :is(.nav-card, .tool-card, .theme-toggle-btn) { transition: none; }
     body :is(.nav-card, .tool-card):hover { transform: none; }
 }
-
