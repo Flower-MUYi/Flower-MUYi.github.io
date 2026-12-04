@@ -1,0 +1,131 @@
+/* Shared visual treatment for the desktop and mobile tool directories. */
+:root {
+    --portal-ink: #f2f6f3;
+    --portal-muted: #a3b7b1;
+    --portal-bg: #0b1516;
+    --portal-surface: #122223;
+    --portal-line: #284142;
+    --portal-accent: #83e2bd;
+    --portal-hero: #102b2b;
+}
+
+:root[data-theme="light"] {
+    --portal-ink: #152e2b;
+    --portal-muted: #49645d;
+    --portal-bg: #f4f7f2;
+    --portal-surface: #fff;
+    --portal-line: #d6e3dc;
+    --portal-accent: #166b55;
+    --portal-hero: #e0efe5;
+}
+
+html body {
+    background: var(--portal-bg);
+    color: var(--portal-ink);
+    font-family: "DM Sans", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+html body .navbar,
+html body footer {
+    background: var(--portal-bg);
+    border-color: var(--portal-line);
+}
+
+html body .nav-links a,
+html body .section-title,
+html body .brand-logo,
+html body .brand { color: var(--portal-ink); }
+
+html body .nav-links a:is(:hover, .active) {
+    background: var(--portal-surface);
+    color: var(--portal-accent);
+}
+
+body .hero,
+body .hero-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin: clamp(1.25rem, 4vw, 3.25rem) 0 1.75rem;
+    padding: clamp(1.5rem, 5vw, 4rem);
+    text-align: left;
+    border: 1px solid var(--portal-line);
+    border-radius: 1.5rem;
+    background: var(--portal-hero);
+}
+
+body .hero::before,
+body .hero-banner::before { content: none; }
+
+body .hero::after,
+body .hero-banner::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: repeating-radial-gradient(ellipse at 97% 0%, transparent 0 21px,
+        color-mix(in srgb, var(--portal-accent) 19%, transparent) 22px 23px);
+    mask-image: linear-gradient(100deg, transparent 38%, #000);
+}
+
+body .hero h1,
+body .hero-banner h1 {
+    background: none;
+    color: var(--portal-ink);
+    -webkit-text-fill-color: currentColor;
+    font-size: clamp(1.75rem, 4.8vw, 3.7rem);
+    line-height: 1.18;
+    letter-spacing: -.035em;
+}
+
+body .hero p,
+body .hero-banner p {
+    color: var(--portal-muted);
+    font-size: clamp(.9rem, 1.5vw, 1.06rem);
+    line-height: 1.75;
+    margin: .65rem 0 0;
+}
+
+body .hero .search-box {
+    max-width: 32rem;
+    margin: 1.35rem 0 0;
+}
+
+html body :is(.search-box input, input.search-box) {
+    border-color: var(--portal-line);
+    background: var(--portal-surface);
+    color: var(--portal-ink);
+}
+
+body :is(.search-box input, input.search-box)::placeholder { color: var(--portal-muted); }
+
+body .cards-grid { gap: 1rem; }
+body .cards-list { gap: .75rem; }
+
+html body :is(.nav-card, .tool-card) {
+    border: 1px solid var(--portal-line);
+    border-radius: 1.15rem;
+    background: var(--portal-surface);
+    box-shadow: none;
+}
+
+html body :is(.nav-card, .tool-card):is(:hover, :focus-visible) {
+    border-color: var(--portal-accent);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--portal-ink) 9%, transparent);
+}
+
+html body :is(.card-body h3, .card-title) { color: var(--portal-ink); }
+html body :is(.card-body p, .card-desc, footer) { color: var(--portal-muted); }
+html body :is(.card-link, .section-title > i) { color: var(--portal-accent); }
+
+body :is(a, button, input):focus-visible {
+    outline: 2px solid var(--portal-accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body :is(.nav-card, .tool-card, .theme-toggle-btn) { transition: none; }
+    body :is(.nav-card, .tool-card):hover { transform: none; }
+}
+
