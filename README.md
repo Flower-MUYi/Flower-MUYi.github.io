@@ -5,7 +5,7 @@
 [![Language](https://img.shields.io/badge/Language-Chinese%20(CN)-brightgreen?style=flat-square)](https://flowermuyi.me)
 [![License](https://img.shields.io/badge/License-MIT-purple?style=flat-square)](LICENSE)
 
-[**FlowerMUYi Navigation Portal**](https://flowermuyi.me) 是一个极简、高性能且现代感十足的中文个人导航门户与网络工具站，集成了手机/电脑/平板智能终端识别、**EdgeTunnel** 代理节点部署服务、**IP 质量与全量网络威胁检测系统** 以及 **关于我们 (About Us)** 开发者主页。
+[**FlowerMUYi Navigation Portal**](https://flowermuyi.me) 是一个极简、高性能且现代感十足的中文个人导航门户与网络工具站，集成了手机/电脑/平板智能终端识别、**IP 质量与全量网络威胁检测系统** 以及 **关于我们 (About Us)** 开发者主页。
 
 ---
 
@@ -18,9 +18,6 @@
 - 🧮 **多功能科学计算器 (Multi-function Calculator)**:
   - 基于 MathLive 所见即所得公式输入与 KaTeX 渲染。
   - 集成 Nerdamer 符号代数 CAS 引擎，支持代数运算、微积分、方程求解、动态参数滑块与 2D 函数绘图。
-
-- ⚡ **EdgeTunnel 直达 (External Service Link)**:
-  - 快捷入口直达 Cloudflare Worker 代理与网络加速控制台: [`edgetunnel.flowermuyi.me/login`](https://edgetunnel.flowermuyi.me/login)。
 
 - 🛡️ **IP 质量与全量网络威胁检测 (IP Quality & Threat Inspection)**:
   - 并发对接权威情报 API (`ipdata.co` 与 `ipapi.is`)。
@@ -55,7 +52,6 @@ Flower-MUYi.github.io/
 | 功能模块 (Feature) | 链接 | 说明 (Description) |
 | :--- | :--- | :--- |
 | **多功能计算器** | [独立计算器](https://flowermuyi.me/Calculator/calculator.html) | MathLive、CAS 与 2D 绘图，由 [Calculator 仓库](https://github.com/Flower-MUYi/Calculator) 发布 |
-| **EdgeTunnel** | [External Link](https://edgetunnel.flowermuyi.me/login) | Cloudflare Worker 云加速代理 |
 | **IP 检测 (IP Check)** | [`/pc/ip.html`](./pc/ip.html) | IP 质量、威胁情报、多端设备与 WebRTC 检测 |
 | **在线象棋** | [中国象棋 3D](https://flowermuyi.me/ChineseChess/) | 由独立的 [ChineseChess 仓库](https://github.com/Flower-MUYi/ChineseChess) 发布 |
 | **关于我们 (About Us)** | [`/pc/about.html`](./pc/about.html) | GitHub: [Flower-MUYi](https://github.com/Flower-MUYi) / Email: [PineMuyi@gmail.com](mailto:PineMuyi@gmail.com) |
