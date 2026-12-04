@@ -42,7 +42,6 @@ Flower-MUYi.github.io/
 ├── README.md          # 项目文档说明
 ├── pc/                # 电脑端 (PC / Desktop) 版本目录
 │   ├── index.html     # 电脑端导航工作台首页
-│   ├── calculator.html# 多功能科学计算器 (CAS & 绘图)
 │   ├── ip.html        # 电脑端 IP 质量与设备审计系统
 │   └── about.html     # 电脑端 关于我们
 ├── mobile/            # 手机端 (Mobile / Phone) 版本目录
@@ -55,7 +54,7 @@ Flower-MUYi.github.io/
 
 | 功能模块 (Feature) | 链接 | 说明 (Description) |
 | :--- | :--- | :--- |
-| **多功能计算器** | [`/pc/calculator.html`](./pc/calculator.html) | MathLive + CAS 符号计算 + 2D 函数绘图 |
+| **多功能计算器** | [独立计算器](https://flowermuyi.me/Calculator/calculator.html) | MathLive、CAS 与 2D 绘图，由 [Calculator 仓库](https://github.com/Flower-MUYi/Calculator) 发布 |
 | **EdgeTunnel** | [External Link](https://edgetunnel.flowermuyi.me/login) | Cloudflare Worker 云加速代理 |
 | **IP 检测 (IP Check)** | [`/pc/ip.html`](./pc/ip.html) | IP 质量、威胁情报、多端设备与 WebRTC 检测 |
 | **在线象棋** | [中国象棋 3D](https://flowermuyi.me/ChineseChess/) | 由独立的 [ChineseChess 仓库](https://github.com/Flower-MUYi/ChineseChess) 发布 |
