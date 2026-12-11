@@ -5,7 +5,7 @@
 [![Language](https://img.shields.io/badge/Language-Chinese%20(CN)-brightgreen?style=flat-square)](https://flowermuyi.me)
 [![License](https://img.shields.io/badge/License-MIT-purple?style=flat-square)](LICENSE)
 
-[**FlowerMUYi Navigation Portal**](https://flowermuyi.me) 是一个极简、高性能且现代感十足的中文个人导航门户与网络工具站，集成了手机/电脑/平板智能终端识别、**IP 质量与全量网络威胁检测系统** 以及 **关于我们 (About Us)** 开发者主页。
+[**FlowerMUYi Navigation Portal**](https://flowermuyi.me) 是一个极简、高性能且现代感十足的中文个人作品展示与网络工具站，集成了手机/电脑/平板智能终端识别、**IP 质量与全量网络威胁检测系统** 以及 **关于我们 (About Us)** 开发者主页。
 
 ---
 
@@ -33,7 +33,7 @@
 
 ```text
 Flower-MUYi.github.io/
-├── index.html         # 根入口 (多端终端设备识别与分发)
+├── index.html         # 根入口（响应式作品与工具首页）
 ├── CNAME              # 自定义域名配置 (flowermuyi.me)
 ├── LICENSE            # MIT 开源许可证
 ├── README.md          # 项目文档说明
@@ -78,4 +78,10 @@ python -m http.server 8080
 npx serve .
 ```
 
-访问 `http://localhost:8080` 即可体验自动语言识别及完整导航服务。
+访问 `http://localhost:8080` 即可体验新版首页及完整导航服务。
+
+## 作品与工具首页
+
+根入口现在是响应式作品首页，样式和切线示例位于 `assets/studio/`。
+首页不再按设备强制重定向；旧 `pc/`、`mobile/`、`cn/`、`en/`、`tablet/` 及 404 路由维持原样。
+切线示例无需外部库，禁用 JavaScript 时仍显示静态示意图；IP 工具只在访客打开它的独立页面时运行。

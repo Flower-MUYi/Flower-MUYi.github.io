@@ -1,128 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FlowerMUYi Navigation Portal | 导航工作台</title>
-    <meta name="description" content="FlowerMUYi Personal Navigation Portal - Calculator, Chinese Chess, IP Quality & Threat Intelligence Detection, About Us.">
-    <meta http-equiv="refresh" content="0; url=./pc/index.html">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
-    <style>
-        :root {
-            --bg: #0b0f19;
-            --card-bg: #161f30;
-            --card-border: #23324a;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #3b82f6;
-            --btn-bg: #23324a;
-        }
-        [data-theme="light"] {
-            --bg: #f8fafc;
-            --card-bg: #ffffff;
-            --card-border: #e2e8f0;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --primary: #2563eb;
-            --btn-bg: #e2e8f0;
-        }
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            text-align: center;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        .loader-card {
-            background: var(--card-bg);
-            padding: 40px;
-            border-radius: 16px;
-            border: 1px solid var(--card-border);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            max-width: 400px;
-            width: 90%;
-        }
-        .spinner {
-            width: 48px;
-            height: 48px;
-            border: 4px solid rgba(59, 130, 246, 0.2);
-            border-left-color: var(--primary);
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 20px auto;
-        }
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-        h2 { margin: 0 0 10px 0; font-size: 1.4rem; background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; }
-        .lang-links { display: flex; gap: 12px; justify-content: center; }
-        .lang-btn {
-            padding: 10px 20px;
-            background: var(--primary);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 500;
-            transition: all 0.2s;
-        }
-        .lang-btn:hover { opacity: 0.9; }
-    </style>
-    <script>
-        (function() {
-            try {
-                localStorage.removeItem('preferred_lang');
-            } catch (e) {}
-
-            // 识别系统或既有白天/黑夜模式偏好
-            var systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            var savedTheme = localStorage.getItem('flowermuyi_theme');
-            var currentTheme = savedTheme || (systemDark ? 'dark' : 'light');
-            document.documentElement.setAttribute('data-theme', currentTheme);
-            if (!savedTheme) {
-                try {
-                    localStorage.setItem('flowermuyi_theme', currentTheme);
-                } catch(e) {}
-            }
-
-            var ua = navigator.userAgent;
-            var navPlatform = (navigator.platform || '').toLowerCase();
-            var minDim = Math.min(window.screen.width, window.screen.height);
-            var maxTouchPoints = navigator.maxTouchPoints || navigator.msMaxTouchPoints || 0;
-            var isTouch = ('ontouchstart' in window) || (maxTouchPoints > 0);
-
-            // 平板设备 (iPad / Android Tablet)
-            var isIPad = /iPad/i.test(ua) || (navPlatform.includes('mac') && maxTouchPoints > 1);
-            var isAndroidTablet = /Android/i.test(ua) && (!/Mobile/i.test(ua) || /Tablet/i.test(ua));
-            var isTablet = isIPad || isAndroidTablet || /Tablet|PlayBook|Silk|Kindle|SM-T/i.test(ua) || (isTouch && minDim >= 600 && minDim <= 1024);
-
-            // 手机设备 (iPhone / Android Phone)
-            var isMobile = /Mobile|iPhone|iPod|Android.*Mobile|Windows Phone/i.test(ua) || (isTouch && minDim < 600);
-
-            if (isMobile) {
-                window.location.replace('./mobile/index.html');
-            } else {
-                window.location.replace('./pc/index.html');
-            }
-        })();
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ee">
+  <meta name="description" content="FlowerMUYi 的个人作品与工具站：在线微积分推演、中国象棋 3D，以及 IP 与网络检测。">
+  <meta property="og:title" content="FlowerMUYi · 作品与工具">
+  <meta property="og:description" content="从微积分推演到一盘中国象棋，打开即用。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="canonical" href="https://flowermuyi.me/">
+  <link rel="icon" href="assets/studio/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/studio/studio.css">
+  <script src="assets/studio/graph.js" defer></script>
+  <title>FlowerMUYi · 作品与工具</title>
 </head>
 <body>
-    <div class="loader-card">
-        <div class="spinner"></div>
-        <h2>FlowerMUYi 导航工作台</h2>
-        <p>正在前往工作台首页...</p>
-        <div class="lang-links">
-            <a href="./mobile/index.html" class="lang-btn">手机版工作台</a>
-            <a href="./pc/index.html" class="lang-btn" style="background:var(--btn-bg); color:var(--text-main); border:1px solid var(--card-border);">电脑版工作台</a>
-        </div>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="./" aria-label="FlowerMUYi 首页"><img src="assets/studio/mark.svg" alt="" width="34" height="34"> FlowerMUYi</a>
+      <nav aria-label="主导航">
+        <a href="#work">作品</a><a href="#tools">网络工具</a><a href="#about">关于</a>
+        <a class="nav-code" href="https://github.com/Flower-MUYi">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
     </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="main-title">
+      <div class="hero-copy">
+        <p class="label"><span class="signal" aria-hidden="true"></span> 独立开发 <span aria-hidden="true">/</span> 作品与工具</p>
+        <h1 id="main-title">算一道题，<br>下一盘<span>棋。</span></h1>
+        <p class="lede">在微积分推演台里一步步核对公式，或打开三维棋盘，和朋友下一盘中国象棋。</p>
+        <div class="cta"><a class="btn primary" href="https://flowermuyi.me/Calculator/calculator.html">打开微积分推演台 <span aria-hidden="true">↗</span></a><a class="btn secondary" href="https://flowermuyi.me/ChineseChess/">打开中国象棋 <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <figure class="graph">
+        <div class="graph-top"><div><p class="graph-index">FIG. 01 <span aria-hidden="true">/</span> 微积分推演</p><h2>切线的斜率</h2></div><div class="formula" aria-hidden="true">y = x²</div></div>
+        <svg viewBox="0 0 464 266" class="plot" role="img" aria-labelledby="plot-title plot-desc">
+          <title id="plot-title">抛物线与切线</title><desc id="plot-desc">抛物线 y 等于 x 的平方，切点为 (1, 1)，切线斜率为 2。</desc>
+          <defs>
+            <pattern id="plot-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#2c4139"/></pattern>
+            <clipPath id="plot-window"><rect x="24" y="13" width="416" height="232" rx="2"/></clipPath>
+          </defs>
+          <rect x="24" y="13" width="416" height="232" rx="2" fill="url(#plot-grid)"/>
+          <g clip-path="url(#plot-window)">
+            <path d="M24 197H440M232 13V245" stroke="#708679" stroke-width="1.2"/>
+            <path d="M232 13v232" stroke="#819986" stroke-width="1" stroke-dasharray="3 5"/>
+            <path d="M60.42 22 Q232 372 403.58 22" fill="none" stroke="#c4eb9b" stroke-width="3" vector-effect="non-scaling-stroke"/>
+            <path id="guide" d="M313 197V158H232" fill="none" stroke="#7fa592" stroke-dasharray="4 5"/>
+            <line id="tangent" x1="17.35" y1="442.7" x2="446.65" y2="29.3" stroke="#e5bd84" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            <circle id="point-ring" cx="313" cy="158" r="11" fill="#e5bd84" opacity=".22"/>
+            <circle id="point" cx="313" cy="158" r="4.5" fill="#e5bd84"/>
+          </g>
+          <g aria-hidden="true" fill="#baccc0" font-size="12" font-family="monospace">
+            <text x="447" y="201">x</text><text x="227" y="10">y</text><text x="217" y="214">0</text>
+            <text x="60" y="222">−2</text><text x="147" y="222">−1</text><text x="309" y="222">1</text><text x="391" y="222">2</text>
+          </g>
+        </svg>
+        <div class="graph-control" id="cut-control" hidden><label for="cut-x">移动切点 <span aria-hidden="true">x</span></label><input id="cut-x" type="range" min="-1.5" max="1.5" value="1" step="0.1"><output id="cut-value" for="cut-x">1</output></div>
+        <figcaption id="cut-note">切点 (1, 1) <span aria-hidden="true">·</span> 切线斜率 2</figcaption>
+      </figure>
+    </section>
+    <section id="work" class="work-section" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="label">01 <span aria-hidden="true">/</span> SELECTED WORK</p><h2 id="work-title">公开作品</h2></div><p>从公式到棋盘，两件打开就能用的作品。</p></div>
+        <div class="work-grid">
+          <article class="project">
+            <div class="project-art math-art" aria-hidden="true">
+              <div class="art-caption"><span>CALCULUS</span><span>01</span></div>
+              <div class="math-typeset"><span class="integral">∫</span> x² <i>dx</i> <span class="equals">=</span> <span class="frac"><span>x³</span><span>3</span></span> <span class="constant">+ C</span></div>
+              <div class="art-base"><span>公式输入</span><span>推导</span><span>图像核对</span></div>
+            </div>
+            <div class="project-copy"><p class="label">在线数学工具</p><h3>微积分推演台</h3><p>输入公式，查看运算步骤和函数图像。用同一个页面把答案算出来，再核对它为什么成立。</p>
+              <div class="project-links"><a href="https://flowermuyi.me/Calculator/calculator.html">打开工具 <span aria-hidden="true">↗</span></a><a href="https://github.com/Flower-MUYi/Calculator">查看源码 <span aria-hidden="true">↗</span></a></div></div>
+          </article>
+          <article class="project">
+            <div class="project-art chess-art" aria-hidden="true">
+              <div class="art-caption"><span>XIANGQI</span><span>02</span></div>
+              <div class="board">
+                <svg viewBox="0 0 320 134" focusable="false"><path d="M32 13H288M32 25H288M32 37H288M32 49H288M32 61H288M32 73H288M32 85H288M32 97H288M32 109H288M32 121H288M32 13V121M288 13V121M64 13V61M64 73V121M96 13V61M96 73V121M128 13V61M128 73V121M160 13V61M160 73V121M192 13V61M192 73V121M224 13V61M224 73V121M256 13V61M256 73V121" fill="none" stroke="currentColor"/><path d="M128 13L192 37M192 13L128 37M128 97L192 121M192 97L128 121" fill="none" stroke="currentColor" opacity=".65"/></svg>
+                <span class="piece rook">車</span><span class="piece canon">炮</span><span class="piece knight">馬</span>
+              </div>
+            </div>
+            <div class="project-copy"><p class="label">三维棋盘</p><h3>中国象棋 3D</h3><p>打开三维棋盘，按自己的节奏下棋。可以本地对弈，也可以邀请朋友在线开一局。</p>
+              <div class="project-links"><a href="https://flowermuyi.me/ChineseChess/">进入棋局 <span aria-hidden="true">↗</span></a><a href="https://github.com/Flower-MUYi/ChineseChess">查看源码 <span aria-hidden="true">↗</span></a></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="tools" class="wrap tool-section" aria-labelledby="tool-title">
+      <div><p class="label">02 <span aria-hidden="true">/</span> UTILITIES</p><h2 id="tool-title">IP 与网络检测</h2><p>查看 IP 归属和网络信息。检测在独立页面运行，首页不会自动发起检测。</p></div>
+      <div class="tool-actions"><a class="btn secondary" href="./pc/ip.html">打开网络检测 <span aria-hidden="true">↗</span></a><a href="./mobile/ip.html">移动版</a></div>
+    </section>
+    <section id="about" class="about-section" aria-labelledby="about-title">
+      <div class="wrap about-inner"><div><p class="label">03 <span aria-hidden="true">/</span> ABOUT</p><h2 id="about-title">关于 FlowerMUYi</h2><p>这是我的个人项目站。我把学习中常用的计算工具和想玩的棋类做成网页，也把源码放在 GitHub，方便查阅和反馈。</p></div>
+      <div class="about-links"><a href="https://github.com/Flower-MUYi">查看 GitHub 主页 <span aria-hidden="true">↗</span></a><a href="./pc/about.html">原站关于页 <span aria-hidden="true">→</span></a></div></div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="./"><img src="assets/studio/mark.svg" alt="" width="27" height="27"> FlowerMUYi</a><p>个人作品与工具 · GitHub Pages</p><a href="./pc/index.html">旧版工作台 <span aria-hidden="true">↗</span></a></div></footer>
 </body>
 </html>

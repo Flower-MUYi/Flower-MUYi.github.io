@@ -1,0 +1,31 @@
+'use strict';
+const control = document.getElementById('cut-control');
+const slider = document.getElementById('cut-x');
+const output = document.getElementById('cut-value');
+const note = document.getElementById('cut-note');
+const plotDesc = document.getElementById('plot-desc');
+const tangent = document.getElementById('tangent');
+const guide = document.getElementById('guide');
+const point = document.getElementById('point');
+const ring = document.getElementById('point-ring');
+const col = x => 232 + x * 81;
+const row = y => 197 - y * 39;
+const num = x => String(Math.round(x * 100) / 100);
+function renderTangent() {
+  const x = Number(slider.value);
+  const y = x * x;
+  const slope = 2 * x;
+  const xA = -2.65, xB = 2.65;
+  const set = (el, values) => Object.entries(values).forEach(([key, val]) => el.setAttribute(key, val));
+  set(tangent, {x1: col(xA), y1: row(slope * xA - y), x2: col(xB), y2: row(slope * xB - y)});
+  [point, ring].forEach(el => set(el, {cx: col(x), cy: row(y)}));
+  guide.setAttribute('d', `M ${col(x)} 197 V ${row(y)} H 232`);
+  output.value = num(x);
+  const label = `切点 (${num(x)}, ${num(y)}) · 切线斜率 ${num(slope)}`;
+  note.textContent = label;
+  plotDesc.textContent = '抛物线 y 等于 x 的平方。' + label;
+  slider.setAttribute('aria-valuetext', 'x 等于 ' + num(x) + '，斜率 ' + num(slope));
+}
+renderTangent();
+slider.addEventListener('input', renderTangent);
+control.hidden = false;
